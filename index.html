@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Señal vs Ruido</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        text-align: center;
+    }
+    canvas {
+        background: #020617;
+        border: 2px solid #38bdf8;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+    button {
+        margin: 15px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background: #38bdf8;
+        color: black;
+        cursor: pointer;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>Simulación de Señal con Ruido</h1>
+<p>Señal limpia vs señal afectada por ruido</p>
+
+<canvas id="canvas" width="800" height="300"></canvas><br>
+
+<button onclick="setModo(false)">Señal Limpia</button>
+<button onclick="setModo(true)">Agregar Ruido</button>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let conRuido = false;
+let offset = 0;
+let animId = null;
+
+function setModo(modo) {
+    conRuido = modo;
+}
+
+function dibujar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.beginPath();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = conRuido ? "#f43f5e" : "#22c55e";
+
+    for (let x = 0; x < canvas.width; x++) {
+        let y = 150 + Math.sin((x + offset) * 0.02) * 50;
+
+        if (conRuido) {
+            y += (Math.random() - 0.5) * 40;
+        }
+
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+
+    ctx.stroke();
+
+    ctx.fillStyle = "white";
+    ctx.font = "16px Arial";
+    ctx.fillText(conRuido ? "Señal con Ruido" : "Señal Limpia", 10, 20);
+
+    offset += 3;
+    requestAnimationFrame(dibujar);
+}
+
+dibujar();
+</script>
+
+</body>
+</html>
